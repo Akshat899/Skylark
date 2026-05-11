@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skylark World — Building Tomorrow's Infrastructure</title>
+<meta name="description" content="Skylark World is one of India's fastest-growing infrastructure and engineering companies. EPC, Mining, and Highway operations across 8+ countries.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+<link rel="icon" type="image/x-icon" href="res/logo.png">
+<style>
+:root {
+  --bg: #080a0f;
+  --bg2: #0d1018;
+  --bg3: #111520;
+  --surface: rgba(255,255,255,0.03);
+  --border: rgba(255,255,255,0.07);
+  --border-glow: rgba(180,140,60,0.3);
+  --gold: #c9a84c;
+  --gold2: #e8c97a;
+  --gold-dim: rgba(201,168,76,0.15);
+  --text: #f0ede8;
+  --text2: rgba(240,237,232,0.6);
+  --text3: rgba(240,237,232,0.35);
+  --accent: #4a7fa5;
+  --ff-display: 'Bebas Neue', sans-serif;
+  --ff-serif: 'Cormorant Garamond', serif;
+  --ff-body: 'DM Sans', sans-serif;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.87, 0, 0.13, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--ff-body);
+  font-weight: 300;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── CURSOR ── */
+#cursor {
+  position: fixed;
+  width: 8px; height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s, width 0.3s var(--ease-out), height 0.3s var(--ease-out), background 0.3s;
+  mix-blend-mode: screen;
+}
+#cursor-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 1px solid rgba(201,168,76,0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.12s var(--ease-out), width 0.4s var(--ease-out), height 0.4s var(--ease-out), opacity 0.3s;
+}
+body:has(a:hover) #cursor, body:has(button:hover) #cursor { width: 16px; height: 16px; }
+body:has(a:hover) #cursor-ring, body:has(button:hover) #cursor-ring { width: 60px; height: 60px; opacity: 0.5; }
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 28px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.5s, padding 0.5s;
+}
+nav.scrolled {
+  background: rgba(8,10,15,0.85);
+  backdrop-filter: blur(20px);
+  padding: 18px 48px;
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: var(--ff-display);
+  font-size: 1.5rem;
+  letter-spacing: 0.12em;
+  color: var(--text);
+  text-decoration: none;
+}
+.nav-logo img { width: 120px; }
+.nav-logo span { color: var(--gold); }
+.nav-links {
+  display: flex;
+  gap: 40px;
+  list-style: none;
+}
+.nav-links a {
+  color: var(--text2);
+  text-decoration: none;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: color 0.3s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0; right: 0;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform 0.3s var(--ease-out);
+}
+.nav-links a:hover { color: var(--text); }
+.nav-links a:hover::after { transform: scaleX(1); }
+.nav-cta {
+  padding: 10px 24px;
+  border: 1px solid var(--border-glow);
+  color: var(--gold);
+  text-decoration: none;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.nav-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+  transform: translateY(100%);
+  transition: transform 0.4s var(--ease-out);
+}
+.nav-cta:hover { color: var(--bg); }
+.nav-cta:hover::before { transform: translateY(0); }
+.nav-cta span { position: relative; z-index: 1; }
+
+/* ── HERO ── */
+#hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 60% 40%, rgba(74,127,165,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 20% 80%, rgba(201,168,76,0.06) 0%, transparent 50%),
+    linear-gradient(160deg, #080a0f 0%, #0d1118 50%, #080a0f 100%);
+}
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(ellipse at 50% 50%, black 20%, transparent 80%);
+}
+.hero-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.particle {
+  position: absolute;
+  width: 2px; height: 2px;
+  background: var(--gold);
+  border-radius: 50%;
+  opacity: 0;
+  animation: float-particle linear infinite;
+}
+@keyframes float-particle {
+  0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.3; }
+  100% { transform: translateY(-20px) translateX(var(--drift)); opacity: 0; }
+}
+.hero-content {
+  position: relative;
+  z-index: 10;
+  padding: 0 48px;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+  padding-top: 100px;
+}
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+  opacity: 0;
+  transform: translateY(20px);
+}
+.hero-eyebrow-line {
+  width: 48px;
+  height: 1px;
+  background: var(--gold);
+}
+.hero-eyebrow-text {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.hero-headline {
+  font-family: var(--ff-display);
+  font-size: clamp(72px, 10vw, 160px);
+  line-height: 0.92;
+  letter-spacing: 0.02em;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+.hero-headline-line {
+  display: block;
+  transform: translateY(110%);
+  opacity: 0;
+}
+.hero-headline-line.gold { color: transparent; -webkit-text-stroke: 1px var(--gold); }
+.hero-sub {
+  font-family: var(--ff-serif);
+  font-size: clamp(18px, 2.2vw, 28px);
+  font-style: italic;
+  color: var(--text2);
+  margin-bottom: 48px;
+  opacity: 0;
+  transform: translateY(20px);
+  max-width: 600px;
+}
+.hero-actions {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 80px;
+  opacity: 0;
+  transform: translateY(20px);
+}
+.btn-primary {
+  padding: 16px 40px;
+  background: var(--gold);
+  color: var(--bg);
+  font-family: var(--ff-body);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  font-weight: 500;
+  position: relative;
+  overflow: hidden;
+  transition: color 0.3s;
+  cursor: none;
+}
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+  transform: translateX(-100%);
+  transition: transform 0.4s var(--ease-out);
+}
+.btn-primary:hover { color: var(--gold); }
+.btn-primary:hover::after { transform: translateX(0); }
+.btn-primary span { position: relative; z-index: 1; }
+.btn-secondary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text2);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 0.3s;
+  cursor: none;
+}
+.btn-secondary:hover { color: var(--text); }
+.btn-secondary-icon {
+  width: 40px; height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.btn-secondary:hover .btn-secondary-icon { border-color: var(--gold); transform: translateX(4px); }
+
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  opacity: 0;
+  transform: translateY(30px);
+}
+.metric {
+  background: var(--bg);
+  padding: 28px 24px;
+  position: relative;
+  overflow: hidden;
+}
+.metric::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--gold-dim) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.metric:hover::before { opacity: 1; }
+.metric-num {
+  font-family: var(--ff-display);
+  font-size: clamp(32px, 4vw, 52px);
+  line-height: 1;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+.metric-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text3);
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+}
+.scroll-line {
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(var(--gold), transparent);
+  animation: scroll-pulse 2s ease-in-out infinite;
+}
+@keyframes scroll-pulse {
+  0%, 100% { opacity: 0.4; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.1); }
+}
+.scroll-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text3);
+}
+
+/* ── ABOUT STORY ── */
+#about {
+  position: relative;
+  padding: 160px 48px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.about-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  margin-bottom: 120px;
+}
+.about-label {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.label-line {
+  width: 32px; height: 1px;
+  background: var(--gold);
+}
+.label-text {
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.about-headline {
+  font-family: var(--ff-display);
+  font-size: clamp(44px, 5vw, 80px);
+  line-height: 0.95;
+  margin-bottom: 32px;
+}
+.about-body {
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: var(--text2);
+  max-width: 480px;
+}
+.about-body p + p { margin-top: 20px; }
+
+.about-visual {
+  position: relative;
+}
+.about-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  padding: 48px;
+  position: relative;
+  overflow: hidden;
+}
+.about-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.about-quote {
+  font-family: var(--ff-serif);
+  font-size: clamp(22px, 2.5vw, 32px);
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--text);
+  margin-bottom: 32px;
+}
+.about-quote-mark {
+  font-family: var(--ff-display);
+  font-size: 120px;
+  line-height: 0.6;
+  color: var(--gold);
+  opacity: 0.2;
+  display: block;
+  margin-bottom: -20px;
+}
+.about-attribution {
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.timeline {
+  position: relative;
+  padding-left: 80px;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(var(--gold), rgba(201,168,76,0.1));
+}
+.timeline-item {
+  position: relative;
+  margin-bottom: 64px;
+  opacity: 0;
+  transform: translateX(-20px);
+}
+.timeline-dot {
+  position: absolute;
+  left: -84px;
+  top: 6px;
+  width: 8px; height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--gold);
+}
+.timeline-year {
+  font-family: var(--ff-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.timeline-title {
+  font-size: 1.1rem;
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+.timeline-desc {
+  font-size: 0.85rem;
+  color: var(--text2);
+  line-height: 1.7;
+}
+
+/* ── SERVICES ── */
+#services {
+  padding: 160px 0;
+  overflow: hidden;
+}
+.services-header {
+  padding: 0 48px;
+  max-width: 1400px;
+  margin: 0 auto 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.services-headline {
+  font-family: var(--ff-display);
+  font-size: clamp(52px, 6vw, 96px);
+  line-height: 0.9;
+}
+.services-desc {
+  max-width: 360px;
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: var(--text2);
+}
+
+.services-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  position: relative;
+}
+.service-panel {
+  position: relative;
+  min-height: 600px;
+  padding: 64px 48px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  cursor: none;
+  transition: border-color 0.4s;
+}
+.service-panel:hover { border-color: var(--border-glow); }
+.service-panel-bg {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.6s;
+  opacity: 0;
+}
+.service-panel:nth-child(1) .service-panel-bg {
+  background: radial-gradient(ellipse at 30% 70%, rgba(74,127,165,0.15) 0%, transparent 60%);
+}
+.service-panel:nth-child(2) .service-panel-bg {
+  background: radial-gradient(ellipse at 50% 50%, rgba(201,168,76,0.12) 0%, transparent 60%);
+}
+.service-panel:nth-child(3) .service-panel-bg {
+  background: radial-gradient(ellipse at 70% 30%, rgba(130,90,180,0.12) 0%, transparent 60%);
+}
+.service-panel:hover .service-panel-bg { opacity: 1; }
+.service-num {
+  font-family: var(--ff-display);
+  font-size: 5rem;
+  line-height: 1;
+  color: var(--border);
+  margin-bottom: 40px;
+  transition: color 0.4s;
+  position: relative;
+  z-index: 1;
+}
+.service-panel:hover .service-num { color: rgba(201,168,76,0.2); }
+.service-icon {
+  width: 52px; height: 52px;
+  margin-bottom: 32px;
+  position: relative;
+  z-index: 1;
+}
+.service-icon svg { width: 100%; height: 100%; }
+.service-name {
+  font-family: var(--ff-display);
+  font-size: clamp(28px, 3vw, 44px);
+  line-height: 1;
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 1;
+  transition: color 0.4s;
+}
+.service-panel:hover .service-name { color: var(--gold2); }
+.service-body {
+  font-size: 0.88rem;
+  line-height: 1.85;
+  color: var(--text2);
+  margin-bottom: 40px;
+  position: relative;
+  z-index: 1;
+}
+.service-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 40px;
+}
+.tag {
+  padding: 5px 14px;
+  border: 1px solid var(--border);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text3);
+  transition: border-color 0.3s, color 0.3s;
+}
+.service-panel:hover .tag { border-color: rgba(201,168,76,0.3); color: var(--text2); }
+.service-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-decoration: none;
+  position: relative;
+  z-index: 1;
+  transition: gap 0.3s;
+}
+.service-link:hover { gap: 20px; }
+.service-link-line {
+  width: 32px; height: 1px;
+  background: var(--gold);
+  transition: width 0.3s var(--ease-out);
+}
+.service-link:hover .service-link-line { width: 52px; }
+
+/* ── TRUST ── */
+#trust {
+  padding: 160px 48px;
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.trust-inner { max-width: 1400px; margin: 0 auto; }
+.trust-top {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 80px;
+  margin-bottom: 120px;
+  align-items: end;
+}
+.trust-headline {
+  font-family: var(--ff-display);
+  font-size: clamp(48px, 5.5vw, 88px);
+  line-height: 0.93;
+}
+.trust-body { font-size: 0.95rem; line-height: 1.85; color: var(--text2); }
+.trust-body p + p { margin-top: 16px; }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: var(--border);
+  margin-bottom: 80px;
+}
+.stat-cell {
+  background: var(--bg2);
+  padding: 48px 40px;
+  position: relative;
+  overflow: hidden;
+}
+.stat-cell::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), rgba(201,168,76,0.2));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease-out);
+}
+.stat-cell:hover::after { transform: scaleX(1); }
+.stat-num {
+  font-family: var(--ff-display);
+  font-size: clamp(52px, 6vw, 90px);
+  line-height: 1;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.stat-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text3);
+}
+.stat-sub {
+  font-size: 0.82rem;
+  color: var(--text2);
+  margin-top: 12px;
+  line-height: 1.6;
+}
+
+.clients-section { margin-bottom: 80px; }
+.clients-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 40px;
+}
+.clients-row {
+  display: flex;
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.client-slot {
+  flex: 1;
+  padding: 28px 24px;
+  border-right: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.4;
+  transition: opacity 0.3s;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text2);
+  text-align: center;
+}
+.client-slot:last-child { border-right: none; }
+.client-slot:hover { opacity: 1; }
+
+.geo-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.geo-label { font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 24px; }
+.geo-headline { font-family: var(--ff-display); font-size: clamp(36px, 4vw, 60px); margin-bottom: 24px; }
+.geo-body { font-size: 0.9rem; line-height: 1.8; color: var(--text2); }
+
+.world-visual {
+  position: relative;
+  height: 300px;
+  border: 1px solid var(--border);
+  background: var(--bg3);
+  overflow: hidden;
+}
+.world-visual-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.globe-text {
+  font-family: var(--ff-display);
+  font-size: 8rem;
+  color: rgba(201,168,76,0.07);
+  letter-spacing: 0.05em;
+  user-select: none;
+}
+.geo-markers {
+  position: absolute;
+  inset: 0;
+}
+.geo-marker {
+  position: absolute;
+  width: 8px; height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--gold);
+  animation: pulse-marker 2s ease-in-out infinite;
+}
+.geo-marker::before {
+  content: attr(data-label);
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  color: var(--text2);
+}
+@keyframes pulse-marker {
+  0%, 100% { box-shadow: 0 0 6px var(--gold); }
+  50% { box-shadow: 0 0 20px var(--gold), 0 0 40px rgba(201,168,76,0.3); }
+}
+
+/* ── PROCESS ── */
+#process {
+  padding: 160px 48px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.process-header {
+  text-align: center;
+  margin-bottom: 100px;
+}
+.process-headline {
+  font-family: var(--ff-display);
+  font-size: clamp(52px, 6vw, 96px);
+  line-height: 0.9;
+  margin-bottom: 24px;
+}
+.process-sub {
+  font-size: 1rem;
+  color: var(--text2);
+  max-width: 480px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+.process-steps {
+  position: relative;
+}
+.process-track {
+  position: absolute;
+  top: 52px;
+  left: calc(100% / 6);
+  right: calc(100% / 6);
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold), rgba(201,168,76,0.2) 60%, transparent);
+}
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 32px;
+  position: relative;
+  z-index: 1;
+}
+.process-step {
+  text-align: center;
+  opacity: 0;
+  transform: translateY(30px);
+}
+.step-node {
+  width: 104px; height: 104px;
+  border: 1px solid var(--border-glow);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 28px;
+  position: relative;
+  background: var(--bg3);
+  transition: border-color 0.4s, background 0.4s;
+}
+.process-step:hover .step-node {
+  border-color: var(--gold);
+  background: var(--gold-dim);
+}
+.step-node-inner {
+  font-family: var(--ff-display);
+  font-size: 2rem;
+  color: var(--gold);
+}
+.step-glow {
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,168,76,0.2) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.process-step:hover .step-glow { opacity: 1; }
+.step-title {
+  font-family: var(--ff-display);
+  font-size: 1.2rem;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+.step-desc {
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: var(--text2);
+}
+
+/* ── CTA ── */
+#cta {
+  position: relative;
+  padding: 200px 48px;
+  text-align: center;
+  overflow: hidden;
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+}
+.cta-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 50%, rgba(201,168,76,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 20% 80%, rgba(74,127,165,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 30% at 80% 20%, rgba(201,168,76,0.05) 0%, transparent 50%);
+}
+.cta-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.cta-content { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; }
+.cta-headline {
+  font-family: var(--ff-display);
+  font-size: clamp(56px, 8vw, 140px);
+  line-height: 0.88;
+  margin-bottom: 40px;
+  letter-spacing: 0.02em;
+}
+.cta-headline .gold { color: var(--gold); }
+.cta-sub {
+  font-family: var(--ff-serif);
+  font-size: clamp(16px, 2vw, 22px);
+  font-style: italic;
+  color: var(--text2);
+  margin-bottom: 60px;
+  line-height: 1.6;
+}
+.cta-actions {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.btn-large {
+  padding: 20px 56px;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-family: var(--ff-body);
+}
+
+/* ── CLOSING ── */
+#closing {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.closing-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg3) 50%, var(--bg) 100%);
+}
+.closing-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 0 48px;
+}
+.closing-word {
+  display: block;
+  font-family: var(--ff-display);
+  font-size: clamp(80px, 14vw, 220px);
+  line-height: 0.88;
+  letter-spacing: 0.01em;
+  opacity: 0;
+  transform: translateY(40px);
+}
+.closing-word:nth-child(1) { color: transparent; -webkit-text-stroke: 1px rgba(240,237,232,0.15); }
+.closing-word:nth-child(2) { color: var(--gold); }
+.closing-word:nth-child(3) { color: transparent; -webkit-text-stroke: 1px rgba(240,237,232,0.15); }
+.closing-sub {
+  margin-top: 40px;
+  font-family: var(--ff-serif);
+  font-size: clamp(14px, 1.5vw, 18px);
+  font-style: italic;
+  color: var(--text3);
+  letter-spacing: 0.08em;
+  opacity: 0;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  padding: 80px 48px 40px;
+}
+.footer-inner { max-width: 1400px; margin: 0 auto; }
+.footer-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 60px;
+  padding-bottom: 60px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 40px;
+}
+.footer-brand {
+  font-family: var(--ff-display);
+  font-size: 1.8rem;
+  letter-spacing: 0.1em;
+  color: var(--text);
+  margin-bottom: 20px;
+}
+.footer-brand span { color: var(--gold); }
+.footer-tagline {
+  font-family: var(--ff-serif);
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--text2);
+  margin-bottom: 28px;
+  line-height: 1.6;
+}
+.footer-contact {
+  font-size: 0.8rem;
+  color: var(--text3);
+  line-height: 1.9;
+}
+.footer-contact a { color: var(--text3); text-decoration: none; transition: color 0.3s; }
+.footer-contact a:hover { color: var(--gold); }
+.footer-nav-title {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 24px;
+}
+.footer-nav-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.footer-nav-links a {
+  color: var(--text2);
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: color 0.3s, padding-left 0.3s;
+  display: block;
+}
+.footer-nav-links a:hover { color: var(--gold); padding-left: 8px; }
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-copy { font-size: 0.75rem; color: var(--text3); }
+.footer-social {
+  display: flex;
+  gap: 24px;
+}
+.footer-social a {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text3);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.footer-social a:hover { color: var(--gold); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  nav { padding: 24px 24px; }
+  nav.scrolled { padding: 16px 24px; }
+  .nav-links { display: none; }
+  #hero .hero-content { padding: 0 24px; }
+  .hero-metrics { grid-template-columns: repeat(2, 1fr); }
+  .about-intro { grid-template-columns: 1fr; gap: 48px; }
+  .services-header { flex-direction: column; align-items: flex-start; gap: 24px; padding: 0 24px; }
+  .services-container { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .trust-top { grid-template-columns: 1fr; gap: 32px; }
+  .process-grid { grid-template-columns: repeat(3, 1fr); }
+  .process-track { display: none; }
+  .geo-section { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+  #about, #process { padding: 100px 24px; }
+  #trust, #cta { padding: 100px 24px; }
+  footer { padding: 60px 24px 32px; }
+}
+@media (max-width: 640px) {
+  .hero-metrics { grid-template-columns: 1fr 1fr; }
+  .stats-grid { grid-template-columns: 1fr; }
+  .process-grid { grid-template-columns: 1fr 1fr; }
+  .footer-top { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+  body { cursor: auto; }
+  #cursor, #cursor-ring { display: none; }
+}
+
+/* ── REVEAL UTILITY ── */
+.reveal { opacity: 0; transform: translateY(40px); }
+
+/* ── NOISE OVERLAY ── */
+.noise {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 180px;
+}
+
+/* Page load overlay */
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 24px;
+}
+.loader-logo {
+  font-family: var(--ff-display);
+  font-size: 3rem;
+  letter-spacing: 0.15em;
+  color: var(--text);
+  opacity: 0;
+  animation: loader-reveal 0.8s 0.2s var(--ease-out) forwards;
+}
+.loader-logo span { color: var(--gold); }
+.loader-bar-wrap {
+  width: 200px;
+  height: 1px;
+  background: var(--border);
+  overflow: hidden;
+}
+.loader-bar {
+  height: 100%;
+  background: var(--gold);
+  width: 0;
+  animation: loader-bar 1.2s 0.5s var(--ease-out) forwards;
+}
+@keyframes loader-reveal { to { opacity: 1; } }
+@keyframes loader-bar { to { width: 100%; } }
+</style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="loader-logo">SKYLARK<span>WORLD</span></div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+</div>
+
+<div class="noise"></div>
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo"><img src="res/logo.png" alt=""></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#trust">Impact</a></li>
+    <li><a href="#process">Process</a></li>
+  </ul>
+  <a href="#cta" class="nav-cta"><span>Let's Build</span></a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-particles" id="particles"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span class="hero-eyebrow-text">Since 2000 · India's Premier Infrastructure Group</span>
+    </div>
+
+    <h1 class="hero-headline">
+      <span class="hero-headline-line">BUILDING</span>
+      <span class="hero-headline-line">THE WORLD'S</span>
+      <span class="hero-headline-line gold">TOMORROW</span>
+    </h1>
+
+    <p class="hero-sub">Engineering ambition into architecture. From highways to mines, from concept to completion — across continents.</p>
+
+    <div class="hero-actions">
+      <a href="#services" class="btn-primary btn-large"><span>Explore Our Work</span></a>
+      <a href="#about" class="btn-secondary">
+        <div class="btn-secondary-icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M8 3L8 13M8 13L4 9M8 13L12 9" stroke="currentColor" stroke-width="1.2"/>
+          </svg>
+        </div>
+        <span>Our Story</span>
+      </a>
+    </div>
+
+    <div class="hero-metrics" id="hero-metrics">
+      <div class="metric">
+        <div class="metric-num" data-target="25">0</div>
+        <div class="metric-label">Years of Legacy</div>
+      </div>
+      <div class="metric">
+        <div class="metric-num" data-target="10000" data-suffix="+">0</div>
+        <div class="metric-label">Skilled Workforce</div>
+      </div>
+      <div class="metric">
+        <div class="metric-num" data-target="8" data-suffix="+">0</div>
+        <div class="metric-label">Countries</div>
+      </div>
+      <div class="metric">
+        <div class="metric-num" data-target="492" data-prefix="$" data-suffix="M">0</div>
+        <div class="metric-label">Group Turnover</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll" id="hero-scroll">
+    <div class="scroll-line"></div>
+    <span class="scroll-label">Scroll</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-intro">
+    <div>
+      <div class="about-label reveal">
+        <div class="label-line"></div>
+        <span class="label-text">Our Story</span>
+      </div>
+      <h2 class="about-headline reveal">From Vision<br>To Legacy</h2>
+      <div class="about-body reveal">
+        <p>Since inception in 2000, Skylark World has represented an unwavering dedication to excellence — evolving from a bold idea into one of India's most formidable infrastructure and engineering conglomerates.</p>
+        <p>We don't just build structures. We build futures. Every highway we pave, every mine we operate, every project we deliver is a testament to the transformative power of determination and principled ambition.</p>
+      </div>
+    </div>
+    <div class="about-visual reveal">
+      <div class="about-card">
+        <span class="about-quote-mark">"</span>
+        <p class="about-quote">Not just a company — a testament to the transformative power of dreams, determination, and steadfast commitment to principles.</p>
+        <div class="about-attribution">— Skylark World Philosophy</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">2000</div>
+      <div class="timeline-title">Foundation</div>
+      <div class="timeline-desc">Skylark World is established with a vision to redefine infrastructure across India — beginning with civil engineering and EPC contracting.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">2008</div>
+      <div class="timeline-title">National Expansion</div>
+      <div class="timeline-desc">Secured landmark highway and water infrastructure projects across multiple Indian states, cementing our reputation for on-time, quality delivery.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">2014</div>
+      <div class="timeline-title">Global Reach</div>
+      <div class="timeline-desc">Extended operations into the UAE, Saudi Arabia, and African markets — DRC, Rwanda, Ethiopia, and Cameroon — bringing world-class engineering to emerging economies.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">2020</div>
+      <div class="timeline-title">Mining Vertical</div>
+      <div class="timeline-desc">Launched a dedicated mining division, bringing technical excellence and safety standards to critical mineral extraction operations across Africa.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">2024</div>
+      <div class="timeline-title">$492M Milestone</div>
+      <div class="timeline-desc">Achieved group turnover of INR 4,100+ Crore ($492M USD) — a record year reflecting our scale, ambition, and global trust.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header">
+    <div>
+      <div class="about-label reveal">
+        <div class="label-line"></div>
+        <span class="label-text">What We Do</span>
+      </div>
+      <h2 class="services-headline reveal">Three<br>Pillars</h2>
+    </div>
+    <p class="services-desc reveal">Three interconnected businesses. One unified commitment to building the infrastructure that moves the world forward.</p>
+  </div>
+
+  <div class="services-container">
+    <div class="service-panel">
+      <div class="service-panel-bg"></div>
+      <div class="service-num">01</div>
+      <div class="service-icon">
+        <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="1" width="50" height="50" rx="1" stroke="#c9a84c" stroke-width="0.5"/>
+          <path d="M10 42L22 20L34 30L42 10" stroke="#c9a84c" stroke-width="1.2" stroke-linecap="round"/>
+          <circle cx="22" cy="20" r="2.5" fill="#c9a84c"/>
+          <circle cx="34" cy="30" r="2.5" fill="#c9a84c"/>
+          <circle cx="42" cy="10" r="2.5" fill="#c9a84c"/>
+        </svg>
+      </div>
+      <h3 class="service-name">EPC<br>Contracting</h3>
+      <p class="service-body">End-to-end Engineering, Procurement and Construction solutions. From civil works to complex infrastructure systems, we deliver with precision and purpose.</p>
+      <div class="service-tags">
+        <span class="tag">Civil Engineering</span>
+        <span class="tag">Water Infrastructure</span>
+        <span class="tag">Urban Development</span>
+        <span class="tag">Turnkey Projects</span>
+      </div>
+      <a href="#" class="service-link">
+        <div class="service-link-line"></div>
+        <span>Explore EPC</span>
+      </a>
+    </div>
+
+    <div class="service-panel">
+      <div class="service-panel-bg"></div>
+      <div class="service-num">02</div>
+      <div class="service-icon">
+        <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="1" width="50" height="50" rx="1" stroke="#c9a84c" stroke-width="0.5"/>
+          <path d="M26 8L32 18H20L26 8Z" stroke="#c9a84c" stroke-width="1.2" stroke-linejoin="round"/>
+          <rect x="20" y="18" width="12" height="16" stroke="#c9a84c" stroke-width="1.2"/>
+          <path d="M14 34H38V44H14V34Z" stroke="#c9a84c" stroke-width="1.2"/>
+          <path d="M20 34V44M32 34V44" stroke="#c9a84c" stroke-width="0.8"/>
+        </svg>
+      </div>
+      <h3 class="service-name">Mining<br>Operations</h3>
+      <p class="service-body">Responsible, technology-driven mining across Africa and beyond. We extract with efficiency, operate with safety standards, and restore with responsibility.</p>
+      <div class="service-tags">
+        <span class="tag">Mineral Extraction</span>
+        <span class="tag">Mine Management</span>
+        <span class="tag">Geological Survey</span>
+        <span class="tag">Safety Systems</span>
+      </div>
+      <a href="#" class="service-link">
+        <div class="service-link-line"></div>
+        <span>Explore Mining</span>
+      </a>
+    </div>
+
+    <div class="service-panel">
+      <div class="service-panel-bg"></div>
+      <div class="service-num">03</div>
+      <div class="service-icon">
+        <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="1" width="50" height="50" rx="1" stroke="#c9a84c" stroke-width="0.5"/>
+          <path d="M6 26H46" stroke="#c9a84c" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M6 32H46" stroke="#c9a84c" stroke-width="0.6" stroke-linecap="round"/>
+          <path d="M6 20H46" stroke="#c9a84c" stroke-width="0.6" stroke-linecap="round"/>
+          <rect x="18" y="30" width="16" height="12" stroke="#c9a84c" stroke-width="1.2"/>
+          <circle cx="22" cy="26" r="2" fill="#c9a84c"/>
+          <circle cx="30" cy="26" r="2" fill="#c9a84c"/>
+        </svg>
+      </div>
+      <h3 class="service-name">Toll &<br>Highways</h3>
+      <p class="service-body">Comprehensive toll operations and highway maintenance solutions. Keeping India's critical road network moving safely and efficiently, day and night.</p>
+      <div class="service-tags">
+        <span class="tag">Toll Management</span>
+        <span class="tag">Road Maintenance</span>
+        <span class="tag">NHAI Projects</span>
+        <span class="tag">Safety Systems</span>
+      </div>
+      <a href="#" class="service-link">
+        <div class="service-link-line"></div>
+        <span>Explore Highways</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section id="trust">
+  <div class="trust-inner">
+    <div class="trust-top">
+      <div>
+        <div class="about-label reveal">
+          <div class="label-line"></div>
+          <span class="label-text">Impact</span>
+        </div>
+        <h2 class="trust-headline reveal">Numbers<br>That<br>Speak</h2>
+      </div>
+      <div class="trust-body reveal">
+        <p>Two and a half decades of delivering on our promises. Our track record isn't just measured in revenue — it's measured in lives improved, roads paved, minerals responsibly extracted, and communities elevated.</p>
+        <p>Every number here represents real people, real infrastructure, and real impact across eight nations.</p>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-cell reveal">
+        <div class="stat-num" data-target="492" data-prefix="$" data-suffix="M+">$0</div>
+        <div class="stat-label">Annual Group Turnover</div>
+        <div class="stat-sub">FY 2023–2024 revenue, reflecting 25 years of compounding growth and trust.</div>
+      </div>
+      <div class="stat-cell reveal">
+        <div class="stat-num" data-target="10000" data-suffix="+">0</div>
+        <div class="stat-label">Skilled Professionals</div>
+        <div class="stat-sub">A diverse, expert workforce across engineering, operations, and management.</div>
+      </div>
+      <div class="stat-cell reveal">
+        <div class="stat-num" data-target="8" data-suffix=" Nations">0</div>
+        <div class="stat-label">Global Presence</div>
+        <div class="stat-sub">India, UAE, Saudi Arabia, DRC, Rwanda, Ethiopia, Cameroon, Bangladesh.</div>
+      </div>
+      <div class="stat-cell reveal">
+        <div class="stat-num" data-target="200" data-suffix="+">0</div>
+        <div class="stat-label">Projects Delivered</div>
+        <div class="stat-sub">Major infrastructure and EPC projects completed across sectors.</div>
+      </div>
+      <div class="stat-cell reveal">
+        <div class="stat-num" data-target="500" data-suffix="+">0</div>
+        <div class="stat-label">Plant & Machinery</div>
+        <div class="stat-sub">Owned equipment fleet enabling rapid mobilization and quality output.</div>
+      </div>
+      <div class="stat-cell reveal">
+        <div class="stat-num" data-target="25">0</div>
+        <div class="stat-label">Years of Excellence</div>
+        <div class="stat-sub">A quarter century of unbroken commitment to engineering excellence.</div>
+      </div>
+    </div>
+
+    <div class="clients-section">
+      <div class="clients-label">Trusted By India's Most Respected Institutions</div>
+      <div class="clients-row">
+        <div class="client-slot">Har Ghar Jal</div>
+        <div class="client-slot">IHMCL / NHAI</div>
+        <div class="client-slot">WeBuild Group</div>
+        <div class="client-slot">Park Inn</div>
+        <div class="client-slot">EIC</div>
+        <div class="client-slot">RMB</div>
+        <div class="client-slot">Govt. of India</div>
+      </div>
+    </div>
+
+    <div class="geo-section">
+      <div>
+        <div class="geo-label">Global Footprint</div>
+        <h3 class="geo-headline reveal">Where<br>We Build</h3>
+        <p class="geo-body reveal">From the highways of India to the mines of Central Africa, from Gulf construction markets to East African infrastructure — Skylark World operates where the world's growth is happening.</p>
+      </div>
+      <div class="world-visual reveal">
+        <div class="world-visual-inner">
+          <div class="globe-text">WORLD</div>
+        </div>
+        <div class="geo-markers">
+          <div class="geo-marker" data-label="India" style="left:62%;top:40%"></div>
+          <div class="geo-marker" data-label="UAE" style="left:52%;top:38%"></div>
+          <div class="geo-marker" data-label="KSA" style="left:50%;top:42%"></div>
+          <div class="geo-marker" data-label="DRC" style="left:44%;top:58%"></div>
+          <div class="geo-marker" data-label="Rwanda" style="left:46%;top:57%"></div>
+          <div class="geo-marker" data-label="Bangladesh" style="left:64%;top:38%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="process-header">
+    <div class="about-label reveal" style="justify-content:center">
+      <div class="label-line"></div>
+      <span class="label-text">How We Work</span>
+      <div class="label-line"></div>
+    </div>
+    <h2 class="process-headline reveal">The Skylark<br>Method</h2>
+    <p class="process-sub reveal">A proven framework refined over 25 years of delivering complex infrastructure at scale — across geographies, sectors, and challenges.</p>
+  </div>
+
+  <div class="process-steps">
+    <div class="process-track"></div>
+    <div class="process-grid">
+      <div class="process-step">
+        <div class="step-node">
+          <div class="step-glow"></div>
+          <div class="step-node-inner">01</div>
+        </div>
+        <h4 class="step-title">Vision</h4>
+        <p class="step-desc">Deep consultation to understand project goals, site conditions, regulatory landscape, and stakeholder expectations.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-node">
+          <div class="step-glow"></div>
+          <div class="step-node-inner">02</div>
+        </div>
+        <h4 class="step-title">Design</h4>
+        <p class="step-desc">Expert engineering design, feasibility analysis, and value engineering to optimize for cost, time, and performance.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-node">
+          <div class="step-glow"></div>
+          <div class="step-node-inner">03</div>
+        </div>
+        <h4 class="step-title">Procure</h4>
+        <p class="step-desc">Strategic procurement leveraging our global supply chain relationships to deliver quality materials on schedule.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-node">
+          <div class="step-glow"></div>
+          <div class="step-node-inner">04</div>
+        </div>
+        <h4 class="step-title">Execute</h4>
+        <p class="step-desc">Mobilize our 10,000+ workforce and 500+ equipment fleet. Rigorous quality control and safety protocols throughout.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-node">
+          <div class="step-glow"></div>
+          <div class="step-node-inner">05</div>
+        </div>
+        <h4 class="step-title">Deliver</h4>
+        <p class="step-desc">On-time completion with comprehensive handover, documentation, and long-term operational support where required.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-bg"></div>
+  <div class="cta-grid"></div>
+  <div class="cta-content">
+    <h2 class="cta-headline reveal">
+      READY TO<br><span class="gold">BUILD</span><br>TOGETHER?
+    </h2>
+    <p class="cta-sub reveal">Let's discuss your next infrastructure challenge. Our team of experts is ready to turn your vision into enduring reality.</p>
+    <div class="cta-actions reveal">
+      <a href="mailto:info@skylarkworld.com" class="btn-primary btn-large"><span>Start a Conversation</span></a>
+      <a href="tel:+9101244557000" class="btn-secondary">
+        <div class="btn-secondary-icon">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M2 2h3l1.5 3.5-1.75 1a9 9 0 004.75 4.75l1-1.75L14 11v3a1 1 0 01-1 1C6 15 0 9 0 2a1 1 0 011-1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span>+91-124-455-7000</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section id="closing">
+  <div class="closing-bg"></div>
+  <div class="closing-content">
+    <span class="closing-word">DREAM</span>
+    <span class="closing-word">BUILD</span>
+    <span class="closing-word">ENDURE</span>
+    <p class="closing-sub">Skylark World · Est. 2000 · Building Tomorrow</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">SKYLARK<span>WORLD</span></div>
+        <p class="footer-tagline">"Not just a company — a testament to the transformative power of dreams."</p>
+        <div class="footer-contact">
+          <div>267, Udyog Vihar, Phase-IV</div>
+          <div>Gurgaon — 122015, Haryana, India</div>
+          <div><a href="tel:+9101244557000">+91-0124-4557000</a></div>
+          <div><a href="mailto:info@skylarkworld.com">info@skylarkworld.com</a></div>
+        </div>
+      </div>
+      <div>
+        <div class="footer-nav-title">Company</div>
+        <ul class="footer-nav-links">
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">Our Businesses</a></li>
+          <li><a href="#trust">Our Impact</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-nav-title">Services</div>
+        <ul class="footer-nav-links">
+          <li><a href="#">EPC Contracting</a></li>
+          <li><a href="#">Mining Operations</a></li>
+          <li><a href="#">Toll & Highways</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-nav-title">Connect</div>
+        <ul class="footer-nav-links">
+          <li><a href="#">LinkedIn</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Media & Press</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2024 Skylark World. All Rights Reserved. Gurgaon, India.</div>
+      <div class="footer-social">
+        <a href="https://www.linkedin.com/company/skylark-infra-engineering-pvt-ltd/" target="_blank">LinkedIn</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+
+// ── CURSOR ──
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursor-ring');
+let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+document.addEventListener('mousemove', e => {
+  mouseX = e.clientX; mouseY = e.clientY;
+  gsap.to(cursor, { x: mouseX, y: mouseY, duration: 0.1 });
+});
+function animateRing() {
+  ringX += (mouseX - ringX) * 0.12;
+  ringY += (mouseY - ringY) * 0.12;
+  gsap.set(cursorRing, { x: ringX, y: ringY });
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+// ── LOADER ──
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    gsap.to('#loader', { opacity: 0, duration: 0.6, ease: 'power2.out', onComplete: () => {
+      document.getElementById('loader').style.display = 'none';
+      initAnimations();
+    }});
+  }, 1600);
+});
+
+// ── PARTICLES ──
+function createParticles() {
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.cssText = `
+      left: ${Math.random() * 100}%;
+      --drift: ${(Math.random() - 0.5) * 200}px;
+      animation-duration: ${8 + Math.random() * 12}s;
+      animation-delay: ${Math.random() * 10}s;
+      width: ${Math.random() > 0.8 ? 3 : 1.5}px;
+      height: ${Math.random() > 0.8 ? 3 : 1.5}px;
+      opacity: ${Math.random() * 0.6 + 0.2};
+    `;
+    container.appendChild(p);
+  }
+}
+createParticles();
+
+// ── NAV ──
+ScrollTrigger.create({
+  start: 100,
+  onToggle: self => document.getElementById('nav').classList.toggle('scrolled', self.isActive)
+});
+
+// ── SMOOTH SCROLL ──
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); gsap.to(window, { duration: 1.2, scrollTo: { y: target, offsetY: 80 }, ease: 'power3.inOut' }); }
+  });
+});
+
+function initAnimations() {
+  // ── HERO REVEAL ──
+  const tl = gsap.timeline({ delay: 0.1 });
+  tl.to('.hero-eyebrow', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' })
+    .to('.hero-headline-line', { y: '0%', opacity: 1, duration: 1, ease: 'power4.out', stagger: 0.1 }, '-=0.4')
+    .to('.hero-sub', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, '-=0.4')
+    .to('.hero-actions', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, '-=0.4')
+    .to('#hero-metrics', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, '-=0.3')
+    .to('#hero-scroll', { opacity: 1, duration: 0.6 }, '-=0.2');
+
+  // ── COUNTER ANIMATION ──
+  function animateCounters(container) {
+    container.querySelectorAll('[data-target]').forEach(el => {
+      const target = parseInt(el.dataset.target);
+      const prefix = el.dataset.prefix || '';
+      const suffix = el.dataset.suffix || '';
+      gsap.fromTo({ val: 0 }, { val: target }, {
+        duration: 2, ease: 'power2.out',
+        onUpdate: function() {
+          const v = Math.round(this.targets()[0].val);
+          el.textContent = prefix + v.toLocaleString() + suffix;
+        }
+      });
+    });
+  }
+
+  // Hero counters
+  setTimeout(() => animateCounters(document.getElementById('hero-metrics')), 1800);
+
+  // Stats counters
+  ScrollTrigger.create({
+    trigger: '.stats-grid',
+    start: 'top 70%',
+    once: true,
+    onEnter: () => animateCounters(document.querySelector('.stats-grid'))
+  });
+
+  // ── SCROLL REVEALS ──
+  gsap.utils.toArray('.reveal').forEach(el => {
+    gsap.fromTo(el, { opacity: 0, y: 40 }, {
+      opacity: 1, y: 0, duration: 0.9, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 82%', once: true }
+    });
+  });
+
+  // ── TIMELINE ──
+  gsap.utils.toArray('.timeline-item').forEach((item, i) => {
+    gsap.to(item, {
+      opacity: 1, x: 0, duration: 0.8, ease: 'power3.out',
+      scrollTrigger: { trigger: item, start: 'top 80%', once: true },
+      delay: i * 0.1
+    });
+  });
+
+  // ── PROCESS STEPS ──
+  gsap.utils.toArray('.process-step').forEach((step, i) => {
+    gsap.to(step, {
+      opacity: 1, y: 0, duration: 0.7, ease: 'power3.out',
+      scrollTrigger: { trigger: step, start: 'top 85%', once: true },
+      delay: i * 0.1
+    });
+  });
+
+  // ── CLOSING ──
+  gsap.utils.toArray('.closing-word').forEach((word, i) => {
+    gsap.to(word, {
+      opacity: 1, y: 0, duration: 1.2, ease: 'power4.out',
+      scrollTrigger: { trigger: '#closing', start: 'top 70%', once: true },
+      delay: i * 0.2
+    });
+  });
+  gsap.to('.closing-sub', {
+    opacity: 1, duration: 1,
+    scrollTrigger: { trigger: '#closing', start: 'top 50%', once: true },
+    delay: 0.8
+  });
+
+  // ── HERO PARALLAX ──
+  gsap.to('.hero-grid', {
+    y: -100, ease: 'none',
+    scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true }
+  });
+  gsap.to('.hero-content', {
+    y: 60, opacity: 0.5, ease: 'none',
+    scrollTrigger: { trigger: '#hero', start: 'center top', end: 'bottom top', scrub: true }
+  });
+}
+</script>
+</body>
+</html>
